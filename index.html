@@ -7,7 +7,11 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
     body {
-      background: linear-gradient(180deg, #1b102c 0%, #0f0c1d 100%);
+      background: linear-gradient(rgba(15, 12, 29, 0.68), rgba(15, 12, 29, 0.88)), url('bg.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      background-color: #120c21;
       color: #fff;
       min-height: 100vh;
       padding-bottom: 90px;
@@ -22,7 +26,7 @@
       justify-content: space-between;
       align-items: center;
       padding: 12px 16px;
-      background: rgba(0, 0, 0, 0.45);
+      background: rgba(0, 0, 0, 0.5);
       backdrop-filter: blur(12px);
       position: sticky;
       top: 0;
@@ -49,11 +53,11 @@
       border-radius: 25px;
       border: none;
       outline: none;
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.16);
       color: #fff;
       font-size: 0.92rem;
     }
-    .search-box input::placeholder { color: #ccc; }
+    .search-box input::placeholder { color: #ddd; }
     .btn {
       padding: 9px 15px;
       border-radius: 25px;
@@ -88,7 +92,7 @@
     }
     .hero p {
       margin-top: 6px;
-      color: #c8c8df;
+      color: #e0e0f5;
       font-size: 0.92rem;
     }
     @keyframes shine { to { background-position: 200% center; } }
@@ -108,14 +112,14 @@
       cursor: pointer;
       font-weight: 800;
       font-size: 0.98rem;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
       transition: transform 0.18s;
       user-select: none;
     }
     .mood-card:active { transform: scale(0.96); }
     .mood-card span { display: block; font-size: 1.85rem; margin-bottom: 5px; }
 
-    /* ================= MINI PLAYER BAR (WHEN MINIMIZED) ================= */
+    /* ================= MINI PLAYER BAR ================= */
     .mini-bar {
       position: fixed;
       bottom: 10px;
@@ -135,10 +139,7 @@
       box-shadow: 0 8px 25px rgba(0, 0, 0, 0.65);
       cursor: pointer;
     }
-    .mini-info {
-      flex: 1;
-      overflow: hidden;
-    }
+    .mini-info { flex: 1; overflow: hidden; }
     .mini-title {
       font-size: 0.92rem;
       font-weight: 700;
@@ -146,15 +147,8 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .mini-sub {
-      font-size: 0.75rem;
-      color: #d6b6b0;
-    }
-    .mini-btns {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .mini-sub { font-size: 0.75rem; color: #d6b6b0; }
+    .mini-btns { display: flex; align-items: center; gap: 10px; }
     .mini-btns button {
       background: none;
       border: none;
@@ -168,7 +162,10 @@
     .full-player {
       position: fixed;
       inset: 0;
-      background: linear-gradient(180deg, #6b1d0e 0%, #3a1009 48%, #160908 100%);
+      background: linear-gradient(rgba(30, 12, 12, 0.78), rgba(14, 7, 8, 0.94)), url('bg.jpg');
+      background-size: cover;
+      background-position: center;
+      background-color: #1c0b09;
       z-index: 90;
       display: flex;
       flex-direction: column;
@@ -178,9 +175,7 @@
       transform: translateY(105%);
       transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .full-player.open {
-      transform: translateY(0);
-    }
+    .full-player.open { transform: translateY(0); }
 
     .player-inner {
       width: 100%;
@@ -211,24 +206,16 @@
       border-radius: 50%;
     }
     .fp-icon-btn:active { background: rgba(255, 255, 255, 0.12); }
-    .fp-header-text {
-      text-align: center;
-      flex: 1;
-      padding: 0 8px;
-    }
+    .fp-header-text { text-align: center; flex: 1; padding: 0 8px; }
     .fp-header-text small {
       display: block;
       font-size: 0.72rem;
       color: rgba(255, 255, 255, 0.78);
       letter-spacing: 0.3px;
     }
-    .fp-header-text strong {
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: #fff;
-    }
+    .fp-header-text strong { font-size: 0.92rem; font-weight: 700; color: #fff; }
 
-    /* Square YouTube Video Frame (Matches Screenshot Size) */
+    /* Square YouTube Video Frame */
     .video-square-wrap {
       width: 100%;
       aspect-ratio: 1 / 1;
@@ -236,13 +223,10 @@
       background: #000;
       border-radius: 16px;
       overflow: hidden;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
       position: relative;
     }
-    #yt-player {
-      width: 100%;
-      height: 100%;
-    }
+    #yt-player { width: 100%; height: 100%; }
 
     /* Track Info Row */
     .track-row {
@@ -252,10 +236,7 @@
       gap: 12px;
       margin-top: 4px;
     }
-    .track-meta {
-      flex: 1;
-      overflow: hidden;
-    }
+    .track-meta { flex: 1; overflow: hidden; }
     .track-title {
       font-size: 1.25rem;
       font-weight: 800;
@@ -266,17 +247,13 @@
     }
     .track-artist {
       font-size: 0.9rem;
-      color: rgba(255, 255, 255, 0.7);
+      color: rgba(255, 255, 255, 0.72);
       margin-top: 3px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .track-actions {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .track-actions { display: flex; align-items: center; gap: 12px; }
     .circle-outline-btn {
       width: 32px;
       height: 32px;
@@ -292,11 +269,7 @@
     }
 
     /* Progress Bar */
-    .progress-section {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
+    .progress-section { display: flex; flex-direction: column; gap: 6px; }
     .progress-section input[type="range"] {
       width: 100%;
       height: 4px;
@@ -307,7 +280,7 @@
       display: flex;
       justify-content: space-between;
       font-size: 0.75rem;
-      color: rgba(255, 255, 255, 0.72);
+      color: rgba(255, 255, 255, 0.75);
     }
 
     /* Main Spotify Controls Row */
@@ -356,7 +329,6 @@
       align-items: center;
       justify-content: space-between;
       padding-top: 4px;
-      color: rgba(255, 255, 255, 0.8);
     }
     .util-btn {
       background: none;
@@ -370,10 +342,11 @@
       gap: 6px;
     }
 
-    /* Up Next Playlist Card (Like Lyrics Preview Card) */
+    /* Up Next Playlist Card */
     .queue-card {
-      background: rgba(120, 22, 18, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 16px;
       padding: 14px;
       margin-top: 4px;
@@ -384,10 +357,7 @@
       align-items: center;
       margin-bottom: 10px;
     }
-    .queue-header h3 {
-      font-size: 0.98rem;
-      font-weight: 800;
-    }
+    .queue-header h3 { font-size: 0.98rem; font-weight: 800; }
     .queue-list {
       max-height: 240px;
       overflow-y: auto;
@@ -402,7 +372,7 @@
       gap: 10px;
       padding: 9px 12px;
       border-radius: 10px;
-      background: rgba(0, 0, 0, 0.25);
+      background: rgba(255, 255, 255, 0.08);
       cursor: pointer;
       font-size: 0.88rem;
     }
@@ -457,7 +427,7 @@
 
   <div class="mood-grid" id="moodGrid"></div>
 
-  <!-- ================= MINI PLAYER (WHEN MINIMIZED) ================= -->
+  <!-- ================= MINI PLAYER ================= -->
   <div class="mini-bar" id="miniBar" onclick="openPlayer()">
     <div class="mini-info">
       <div class="mini-title" id="miniTitle">No song playing</div>
@@ -492,7 +462,7 @@
       <div class="track-row">
         <div class="track-meta">
           <div class="track-title" id="nowPlayingTitle">Select a mood...</div>
-          <div class="track-artist" id="nowPlayingSub">VIRAJ MUSIC • YouTube</div>
+          <div class="track-artist" id="nowPlayingSub">VIRAJ MUSIC • Full Song</div>
         </div>
         <div class="track-actions">
           <button class="circle-outline-btn" onclick="refreshCurrentMood()" title="Refresh Songs">⟳</button>
@@ -544,61 +514,61 @@
     const moods = [
       {
         name: "Sad Music", icon: "💔", bg: "linear-gradient(135deg, #4b6cb7, #182848)",
-        queries: ["Hindi sad songs lyrical latest", "Bollywood heartbreak songs jukebox", "Arijit Singh sad songs lyrical"],
+        queries: ["Hindi sad songs lyrical full song", "Bollywood heartbreak full songs jukebox", "Arijit Singh sad full songs"],
         voiceLine: "Kya hua dost, dil thoda bhari hai kya? Koi baat nahi, chalo sukoon bhare sad songs sunte hain.",
         songs: [{ title: "Sad Lofi Hindi Mix", id: "5qap5aO4i9A" }, { title: "Emotional Piano & Rain", id: "lTRiuFIWV54" }]
       },
       {
         name: "Lofi & Chill", icon: "🌙", bg: "linear-gradient(135deg, #8e2de2, #4a00e0)",
-        queries: ["Hindi lofi chill songs slow reverb", "Bollywood lofi night drive mix", "Indian lofi beats study relax"],
+        queries: ["Hindi lofi chill full songs slow reverb", "Bollywood lofi night drive full mix", "Indian lofi beats study relax"],
         voiceLine: "Wah, chill karne ka perfect time hai! Headphone lagao aur relax karo.",
         songs: [{ title: "Lofi Hip Hop Radio", id: "jfKfPfyJRdk" }, { title: "Late Night Chill Lofi", id: "rUxyKA_-grg" }]
       },
       {
         name: "Dance & Party", icon: "💃", bg: "linear-gradient(135deg, #ff0844, #ffb199)",
-        queries: ["Bollywood party dance songs remix", "Latest Punjabi party DJ songs", "Hindi wedding dance hits non stop"],
+        queries: ["Bollywood party dance full songs remix", "Latest Punjabi party DJ full songs", "Hindi wedding dance hits non stop"],
         voiceLine: "Oye hoye! Aaj toh party mood on hai! Volume full kar lo.",
         songs: [{ title: "Non-Stop Club Dance Mix", id: "21qNxnCS8WU" }, { title: "Electronic Party Beats", id: "36YnV9STBqc" }]
       },
       {
         name: "Workout & Gym", icon: "💪", bg: "linear-gradient(135deg, #f12711, #f5af19)",
-        queries: ["Punjabi gym workout songs bass boosted", "Hindi workout motivation songs mix", "Gym beast mode rap hip hop India"],
+        queries: ["Punjabi gym workout full songs bass boosted", "Hindi workout motivation full songs mix", "Gym beast mode rap hip hop India"],
         voiceLine: "Shabaash! Aaj toh full energy mein workout hoga! Beast mode on.",
         songs: [{ title: "Beast Mode Workout Music", id: "pXRviuL6vMY" }, { title: "Gym Motivation Bass Mix", id: "K4DyBUG242c" }]
       },
       {
         name: "Long Drive", icon: "🚗", bg: "linear-gradient(135deg, #00b09b, #96c93d)",
-        queries: ["Hindi long drive songs jukebox", "Bollywood road trip car songs", "Punjabi night car drive hits"],
+        queries: ["Hindi long drive full songs jukebox", "Bollywood road trip car full songs", "Punjabi night car drive full hits"],
         voiceLine: "Wah bhai, aaj toh maza aayega! Tu gaadi chala, playlist main chalata hoon!",
         songs: [{ title: "Night Drive Synthwave Mix", id: "4xDzrJKXOOY" }, { title: "Highway Chill Beats", id: "jfKfPfyJRdk" }]
       },
       {
         name: "Old Songs", icon: "📻", bg: "linear-gradient(135deg, #d38312, #a83279)",
-        queries: ["90s Hindi evergreen old songs jukebox", "Kishore Kumar Mohammed Rafi hit songs", "Kumar Sanu Alka Yagnik 90s hits"],
+        queries: ["90s Hindi evergreen old full songs jukebox", "Kishore Kumar Mohammed Rafi full hit songs", "Kumar Sanu Alka Yagnik 90s full hits"],
         voiceLine: "Old is gold! Purane sadabahar gaano ka maza hi alag hota hai.",
         songs: [{ title: "Retro Classic Melodies", id: "DWcJFNfaw9c" }, { title: "Evergreen Golden Acoustic", id: "rUxyKA_-grg" }]
       },
       {
         name: "Romantic Hits", icon: "❤️", bg: "linear-gradient(135deg, #ff416c, #ff4b2b)",
-        queries: ["Latest Hindi romantic songs lyrical", "Bollywood love songs jukebox", "Atif Aslam Arijit Singh romantic hits"],
+        queries: ["Latest Hindi romantic full songs lyrical", "Bollywood love full songs jukebox", "Atif Aslam Arijit Singh romantic full hits"],
         voiceLine: "Kya baat hai, aaj toh full romantic mood ban gaya hai!",
         songs: [{ title: "Romantic Acoustic Love Mix", id: "lTRiuFIWV54" }, { title: "Soft Evening Love Beats", id: "jfKfPfyJRdk" }]
       },
       {
         name: "Punjabi Beats", icon: "🔥", bg: "linear-gradient(135deg, #fc4a1a, #f7b733)",
-        queries: ["Latest Punjabi hit songs lyrical", "Karan Aujla Diljit Dosanjh hit songs", "New Punjabi car bass songs"],
+        queries: ["Latest Punjabi hit full songs lyrical", "Karan Aujla Diljit Dosanjh full songs", "New Punjabi car bass full songs"],
         voiceLine: "Chak de phatte! Punjabi beats ke bina kya maza, chalo bass badhate hain!",
         songs: [{ title: "Desi Bass Boosted Mix", id: "K4DyBUG242c" }, { title: "High Bass Car Audio Mix", id: "3nQNiWdeH2Q" }]
       },
       {
         name: "Bhakti / Devotional", icon: "🙏", bg: "linear-gradient(135deg, #f7971e, #ffd200)",
-        queries: ["Morning peaceful Hindi bhajan songs", "Shiv bhajan Mahadev devotional songs", "Krishna bhajan peaceful morning"],
+        queries: ["Morning peaceful Hindi bhajan full songs", "Shiv bhajan Mahadev devotional full songs", "Krishna bhajan peaceful morning full"],
         voiceLine: "Wah, aaj toh pure bhakti mood mein ho! Bhagwan ka naam lete hain aur bhajan sunte hain.",
         songs: [{ title: "Peaceful Morning Flute Meditation", id: "rUxyKA_-grg" }, { title: "Calm Spiritual Instrumental", id: "DWcJFNfaw9c" }]
       },
       {
         name: "Rap & Hip-Hop", icon: "🎤", bg: "linear-gradient(135deg, #11998e, #38ef7d)",
-        queries: ["Desi hip hop Indian rap songs", "Yo Yo Honey Singh Badshah Raftaar hits", "Latest Indian underground rap songs"],
+        queries: ["Desi hip hop Indian rap full songs", "Yo Yo Honey Singh Badshah Raftaar full hits", "Latest Indian underground rap full songs"],
         voiceLine: "Full swag aur attitude! Chalo desi hip hop aur rap ka tadka lagate hain.",
         songs: [{ title: "Underground Hip-Hop Beats", id: "7NOSDKb0HlU" }, { title: "Trap & Rap Instrumental Mix", id: "K4DyBUG242c" }]
       }
@@ -679,7 +649,7 @@
       moodGrid.appendChild(card);
     });
 
-    // YouTube Player Init (fs: 0 prevents fullscreen takeover on mobile)
+    // YouTube Player Init
     function onYouTubeIframeAPIReady() {
       player = new YT.Player("yt-player", {
         height: "100%",
@@ -711,10 +681,17 @@
       });
     }
 
+    // Auto-skip Shorts (< 90 seconds)
     function onPlayerStateChange(e) {
       const playBtn = document.getElementById("playPauseBtn");
       const miniBtn = document.getElementById("miniPlayBtn");
       if (e.data === YT.PlayerState.PLAYING) {
+        const dur = player.getDuration ? player.getDuration() : 0;
+        if (dur > 0 && dur < 90) {
+          showToast("⏩ Short video skipped!");
+          nextSong();
+          return;
+        }
         playBtn.textContent = "⏸";
         miniBtn.textContent = "⏸";
         consecutiveErrors = 0;
@@ -841,13 +818,13 @@
         playIndex(0);
         return;
       }
-      const results = await searchYouTubeAPI(val);
+      const results = await searchYouTubeAPI(val + " full song");
       if (results.length) {
         currentList = results;
         renderPlaylist();
         playIndex(0);
       } else {
-        showToast("Koi playable song nahi mila.");
+        showToast("Koi playable full song nahi mila.");
       }
     }
 
@@ -859,16 +836,19 @@
       return null;
     }
 
+    // YouTube Data API v3 — Only Full Songs (videoDuration=medium & no shorts)
     async function searchYouTubeAPI(query) {
       try {
-        const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&videoSyndicated=true&maxResults=50&q=${encodeURIComponent(query)}&key=${apiKey}`;
+        const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&videoSyndicated=true&videoDuration=medium&maxResults=50&q=${encodeURIComponent(query)}&key=${apiKey}`;
         const res = await fetch(url);
         const data = await res.json();
         if (!data.items) return [];
-        return data.items.map(item => ({
-          title: decodeTitle(item.snippet.title),
-          id: item.id.videoId
-        }));
+        return data.items
+          .map(item => ({
+            title: decodeTitle(item.snippet.title),
+            id: item.id.videoId
+          }))
+          .filter(song => !song.title.toLowerCase().includes("short"));
       } catch {
         return [];
       }
