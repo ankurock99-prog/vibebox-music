@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VIRAJ MUSIC - Colorful YouTube Music Player</title>
+  <title>VIRAJ MUSIC - Retro YouTube Music Player</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
     body {
       background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
       color: #fff;
       min-height: 100vh;
-      padding-bottom: 110px;
+      padding-bottom: 165px;
     }
 
     /* Top Bar */
@@ -51,7 +51,7 @@
       color: #fff;
       font-size: 0.95rem;
     }
-    .search-box input::placeholder { color: #ccc; }
+    .search-box input::placeholder { color: #d5d5e6; }
     .btn {
       padding: 10px 16px;
       border-radius: 25px;
@@ -65,7 +65,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
     }
     .btn:hover { transform: scale(1.05); }
     .btn-apk {
@@ -76,10 +76,10 @@
     /* Welcome Banner */
     .hero {
       text-align: center;
-      padding: 36px 18px 22px;
+      padding: 34px 18px 20px;
     }
     .hero h1 {
-      font-size: clamp(1.6rem, 4vw, 2.7rem);
+      font-size: clamp(1.5rem, 4vw, 2.6rem);
       font-weight: 900;
       letter-spacing: 0.5px;
       background: linear-gradient(90deg, #ff9a9e, #fad0c4, #a1c4fd, #c2e9fb, #ffd86f);
@@ -100,19 +100,19 @@
     /* Mood Grid */
     .mood-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 14px;
       max-width: 1100px;
-      margin: 10px auto 28px;
+      margin: 10px auto 26px;
       padding: 0 18px;
     }
     .mood-card {
-      padding: 20px 14px;
+      padding: 18px 12px;
       border-radius: 18px;
       text-align: center;
       cursor: pointer;
       font-weight: 800;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
       transition: transform 0.2s, box-shadow 0.2s;
       user-select: none;
@@ -123,7 +123,7 @@
     }
     .mood-card span {
       display: block;
-      font-size: 2rem;
+      font-size: 1.9rem;
       margin-bottom: 6px;
     }
 
@@ -147,11 +147,28 @@
       padding: 18px;
       backdrop-filter: blur(12px);
     }
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 10px;
+    }
     .panel h2 {
       font-size: 1.15rem;
-      margin-bottom: 12px;
       color: #ffd86f;
     }
+    .refresh-btn {
+      padding: 6px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .refresh-btn:hover { background: rgba(255, 255, 255, 0.24); }
 
     /* YouTube Player Box */
     .player-container {
@@ -160,14 +177,13 @@
       background: #000;
       border-radius: 14px;
       overflow: hidden;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     #yt-player { width: 100%; height: 100%; }
 
     .now-playing {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 700;
-      margin-bottom: 10px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -203,480 +219,14 @@
       font-weight: 700;
     }
 
-    /* Bottom Sticky Controls */
-    .bottom-bar {
+    /* =========================================
+       RETRO CASSETTE TAPE DECK PLAYER (BOTTOM)
+       ========================================= */
+    .tape-deck {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(15, 12, 41, 0.95);
-      border-top: 1px solid rgba(255, 255, 255, 0.15);
-      padding: 12px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      z-index: 60;
-    }
-    .controls {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .ctrl-btn {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      border: none;
-      cursor: pointer;
-      font-size: 1.1rem;
-      color: #fff;
-      background: rgba(255, 255, 255, 0.16);
-    }
-    .ctrl-btn.play {
-      width: 48px;
-      height: 48px;
-      background: linear-gradient(135deg, #00f5d4, #00bbf9);
-      color: #000;
-      font-weight: 900;
-    }
-    .progress-wrap {
-      flex: 1;
-      min-width: 180px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .progress-wrap input[type="range"],
-    .vol-wrap input[type="range"] {
-      accent-color: #00f5d4;
-      cursor: pointer;
-    }
-    .progress-wrap input { flex: 1; }
-    .vol-wrap { display: flex; align-items: center; gap: 6px; }
-
-    /* Toast Notification */
-    .toast {
-      position: fixed;
-      top: 76px;
-      right: 20px;
-      background: linear-gradient(135deg, #ff6ec4, #7873f5);
-      color: #fff;
-      padding: 12px 20px;
-      border-radius: 14px;
-      font-weight: 700;
-      display: none;
-      z-index: 120;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
-      max-width: 320px;
-    }
-  </style>
-</head>
-<body>
-
-  <!-- Top Bar -->
-  <div class="topbar">
-    <div class="logo">🎧 VIRAJ MUSIC</div>
-    <div class="search-box">
-      <input id="searchInput" type="text" placeholder="Song search karein ya YouTube link paste karein..." onkeydown="if(event.key==='Enter') handleSearchOrLink()" />
-      <button class="btn" onclick="handleSearchOrLink()">Play / Search</button>
-    </div>
-    <!-- APK Download Button (API Key button hidden) -->
-    <a class="btn btn-apk" id="apkDownloadBtn" href="viraj-music.apk" download onclick="checkApkLink(event)">📲 Download APK</a>
-  </div>
-
-  <!-- Welcome Header -->
-  <div class="hero">
-    <h1>AA GYE AP! BTAO AAJ KYA SUNNA PASAND KROGE? 🎶</h1>
-    <p>VIRAJ MUSIC mein apna mood select karein aur non-stop YouTube music enjoy karein</p>
-  </div>
-
-  <!-- Mood Categories -->
-  <div class="mood-grid" id="moodGrid"></div>
-
-  <!-- Player & Playlist -->
-  <div class="main-wrap">
-    <div class="panel">
-      <h2>🎬 Now Playing</h2>
-      <div class="player-container">
-        <div id="yt-player"></div>
-      </div>
-      <div class="now-playing" id="nowPlayingTitle">Koi bhi mood select karein...</div>
-    </div>
-
-    <div class="panel">
-      <h2 id="playlistHeading">🎵 Playlist</h2>
-      <div class="song-list" id="songList"></div>
-    </div>
-  </div>
-
-  <!-- Bottom Sticky Controls -->
-  <div class="bottom-bar">
-    <div class="controls">
-      <button class="ctrl-btn" onclick="prevSong()" title="Previous">⏮</button>
-      <button class="ctrl-btn play" id="playPauseBtn" onclick="togglePlay()" title="Play/Pause">▶</button>
-      <button class="ctrl-btn" onclick="nextSong()" title="Next">⏭</button>
-    </div>
-
-    <div class="progress-wrap">
-      <span id="currTime">0:00</span>
-      <input type="range" id="seekBar" min="0" max="100" value="0" oninput="seekTo(this.value)" />
-      <span id="durTime">0:00</span>
-    </div>
-
-    <div class="vol-wrap">
-      <span>🔊</span>
-      <input type="range" id="volBar" min="0" max="100" value="80" oninput="setVolume(this.value)" />
-    </div>
-  </div>
-
-  <!-- Toast -->
-  <div class="toast" id="toast"></div>
-
-  <!-- YouTube IFrame API -->
-  <script src="https://www.youtube.com/iframe_api"></script>
-  <script>
-    // Agar aapke paas direct APK link ho (Google Drive / GitHub), toh yahan paste karein:
-    const APK_DOWNLOAD_URL = "viraj-music.apk";
-
-    const moods = [
-      {
-        name: "Sad Music", icon: "💔", bg: "linear-gradient(135deg, #4b6cb7, #182848)", query: "Hindi sad songs lyrical",
-        voiceLine: "Kya hua dost, dil thoda bhari hai kya? Koi baat nahi, chalo sukoon bhare sad songs sunte hain.",
-        songs: [
-          { title: "Sad Lofi Hindi Mix", id: "5qap5aO4i9A" },
-          { title: "Emotional Piano & Rain", id: "lTRiuFIWV54" },
-          { title: "Heartbreak Chill Beats", id: "DWcJFNfaw9c" }
-        ]
-      },
-      {
-        name: "Lofi & Chill", icon: "🌙", bg: "linear-gradient(135deg, #8e2de2, #4a00e0)", query: "Hindi lofi chill beats",
-        voiceLine: "Wah, chill karne ka perfect time hai! Headphone lagao aur relax karo, lofi beats shuru ho rahi hain.",
-        songs: [
-          { title: "Lofi Hip Hop Radio - Beats to Relax", id: "jfKfPfyJRdk" },
-          { title: "Late Night Chill Lofi", id: "rUxyKA_-grg" },
-          { title: "Indian Lofi Study Vibes", id: "4xDzrJKXOOY" }
-        ]
-      },
-      {
-        name: "Dance & Party", icon: "💃", bg: "linear-gradient(135deg, #ff0844, #ffb199)", query: "Bollywood party dance mix",
-        voiceLine: "Oye hoye! Aaj toh party mood on hai! Volume full kar lo, dance floor ready hai.",
-        songs: [
-          { title: "Non-Stop Club Dance Mix", id: "21qNxnCS8WU" },
-          { title: "Electronic Party Beats", id: "36YnV9STBqc" },
-          { title: "High Energy DJ Mix", id: "7NOSDKb0HlU" }
-        ]
-      },
-      {
-        name: "Workout & Gym", icon: "💪", bg: "linear-gradient(135deg, #f12711, #f5af19)", query: "Gym workout motivation music",
-        voiceLine: "Shabaash! Aaj toh full energy mein workout hoga! Chalo beast mode on karte hain.",
-        songs: [
-          { title: "Beast Mode Workout Music", id: "pXRviuL6vMY" },
-          { title: "Gym Motivation Bass Mix", id: "K4DyBUG242c" },
-          { title: "High Energy Running Beats", id: "3nQNiWdeH2Q" }
-        ]
-      },
-      {
-        name: "Long Drive", icon: "🚗", bg: "linear-gradient(135deg, #00b09b, #96c93d)", query: "Hindi long drive songs jukebox",
-        voiceLine: "Wah bhai, aaj toh maza aayega! Tu gaadi chala, playlist main chalata hoon!",
-        songs: [
-          { title: "Night Drive Synthwave Mix", id: "4xDzrJKXOOY" },
-          { title: "Highway Chill & Cruise Beats", id: "jfKfPfyJRdk" },
-          { title: "Sunset Road Trip Vibes", id: "lTRiuFIWV54" }
-        ]
-      },
-      {
-        name: "Old Songs", icon: "📻", bg: "linear-gradient(135deg, #d38312, #a83279)", query: "90s Hindi evergreen old songs",
-        voiceLine: "Old is gold! Purane sadabahar gaano ka maza hi alag hota hai, chalo sunte hain.",
-        songs: [
-          { title: "Retro Classic Melodies", id: "DWcJFNfaw9c" },
-          { title: "Evergreen Golden Acoustic", id: "rUxyKA_-grg" },
-          { title: "Nostalgic Vintage Beats", id: "5qap5aO4i9A" }
-        ]
-      },
-      {
-        name: "Romantic Hits", icon: "❤️", bg: "linear-gradient(135deg, #ff416c, #ff4b2b)", query: "Hindi romantic songs lyrical",
-        voiceLine: "Kya baat hai, aaj toh full romantic mood ban gaya hai! Chalo pyaar bhare gaane chalate hain.",
-        songs: [
-          { title: "Romantic Acoustic Love Mix", id: "lTRiuFIWV54" },
-          { title: "Soft Evening Love Beats", id: "jfKfPfyJRdk" }
-        ]
-      },
-      {
-        name: "Punjabi Beats", icon: "🔥", bg: "linear-gradient(135deg, #fc4a1a, #f7b733)", query: "Punjabi hit songs lyrical",
-        voiceLine: "Chak de phatte! Punjabi beats ke bina kya maza, chalo bass badhate hain!",
-        songs: [
-          { title: "Desi Bass Boosted Mix", id: "K4DyBUG242c" },
-          { title: "High Bass Car Audio Mix", id: "3nQNiWdeH2Q" }
-        ]
-      },
-      {
-        name: "Bhakti / Devotional", icon: "🙏", bg: "linear-gradient(135deg, #f7971e, #ffd200)", query: "Peaceful bhajan morning devotional",
-        voiceLine: "Wah, aaj toh pure bhakti mood mein ho! Bhagwan ka naam lete hain aur bhajan sunte hain.",
-        songs: [
-          { title: "Peaceful Morning Flute Meditation", id: "rUxyKA_-grg" },
-          { title: "Calm Spiritual Instrumental", id: "DWcJFNfaw9c" }
-        ]
-      },
-      {
-        name: "Rap & Hip-Hop", icon: "🎤", bg: "linear-gradient(135deg, #11998e, #38ef7d)", query: "Desi hip hop rap songs",
-        voiceLine: "Full swag aur attitude! Chalo desi hip hop aur rap ka tadka lagate hain.",
-        songs: [
-          { title: "Underground Hip-Hop Beats", id: "7NOSDKb0HlU" },
-          { title: "Trap & Rap Instrumental Mix", id: "K4DyBUG242c" }
-        ]
-      }
-    ];
-
-    let player, currentList = [], currentIndex = 0, isReady = false;
-    let pendingVideoId = null, consecutiveErrors = 0;
-    let apiKey = "AIzaSyB1xRchER2ZO2eAY6dS8AQ2-FuAzhuP7IU";
-
-    // Set APK link
-    document.getElementById("apkDownloadBtn").href = APK_DOWNLOAD_URL;
-
-    function checkApkLink(e) {
-      if (APK_DOWNLOAD_URL === "viraj-music.apk") {
-        showToast("📲 APK download shuru ho rahi hai (GitHub par viraj-music.apk upload hona zaroori hai).");
-      }
-    }
-
-    // Voice Announcement (Text-to-Speech in Hindi/Indian English)
-    function speakMood(text, onFinished) {
-      showToast("🗣️ " + text);
-      if (!("speechSynthesis" in window)) {
-        if (onFinished) onFinished();
-        return;
-      }
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = "hi-IN";
-      utter.rate = 1.02;
-      utter.pitch = 1.05;
-
-      // Pause current music while speaking so voice is crystal clear
-      if (isReady && player && player.pauseVideo) {
-        player.pauseVideo();
-      }
-
-      let done = false;
-      const finish = () => {
-        if (!done) {
-          done = true;
-          if (onFinished) onFinished();
-        }
-      };
-
-      utter.onend = finish;
-      utter.onerror = finish;
-      window.speechSynthesis.speak(utter);
-
-      // Safety fallback in case browser blocks speech callback
-      setTimeout(finish, 4500);
-    }
-
-    // Decode HTML entities from YouTube titles
-    function decodeTitle(str) {
-      const txt = document.createElement("textarea");
-      txt.innerHTML = str;
-      return txt.value;
-    }
-
-    // Render Mood Cards
-    const moodGrid = document.getElementById("moodGrid");
-    moods.forEach((m, idx) => {
-      const card = document.createElement("div");
-      card.className = "mood-card";
-      card.style.background = m.bg;
-      card.innerHTML = `<span>${m.icon}</span>${m.name}`;
-      card.onclick = () => selectMood(idx);
-      moodGrid.appendChild(card);
-    });
-
-    // YouTube Player Init
-    function onYouTubeIframeAPIReady() {
-      player = new YT.Player("yt-player", {
-        height: "100%",
-        width: "100%",
-        videoId: moods[1].songs[0].id,
-        playerVars: {
-          autoplay: 0,
-          controls: 1,
-          rel: 0,
-          modestbranding: 1,
-          playsinline: 1,
-          enablejsapi: 1,
-          origin: window.location.origin
-        },
-        events: {
-          onReady: () => {
-            isReady = true;
-            player.setVolume(80);
-            setInterval(updateProgress, 1000);
-            if (pendingVideoId) {
-              player.loadVideoById(pendingVideoId);
-              pendingVideoId = null;
-            }
-          },
-          onStateChange: onPlayerStateChange,
-          onError: onPlayerError
-        }
-      });
-    }
-
-    function onPlayerStateChange(e) {
-      const btn = document.getElementById("playPauseBtn");
-      if (e.data === YT.PlayerState.PLAYING) {
-        btn.textContent = "⏸";
-        consecutiveErrors = 0;
-      } else {
-        btn.textContent = "▶";
-      }
-      if (e.data === YT.PlayerState.ENDED) nextSong();
-    }
-
-    // AUTO-SKIP EMBED RESTRICTED VIDEOS
-    function onPlayerError(e) {
-      consecutiveErrors++;
-      if (currentList.length > 1 && consecutiveErrors < currentList.length) {
-        showToast("⚠️ Restricted video skipped! Playing next...");
-        setTimeout(() => nextSong(), 1000);
-      } else {
-        showToast("⚠️ Yeh song restricted hai, list se dusra song select karein.");
-      }
-    }
-
-    async function selectMood(index) {
-      const mood = moods[index];
-      consecutiveErrors = 0;
-      document.getElementById("playlistHeading").textContent = `${mood.icon} ${mood.name} Playlist`;
-
-      // Start fetching songs while voice speaks
-      const fetchPromise = apiKey ? searchYouTubeAPI(mood.query) : Promise.resolve([]);
-
-      speakMood(mood.voiceLine, async () => {
-        const fetched = await fetchPromise;
-        currentList = fetched.length ? fetched : mood.songs;
-        renderPlaylist();
-        playIndex(0);
-      });
-    }
-
-    function renderPlaylist() {
-      const listEl = document.getElementById("songList");
-      listEl.innerHTML = "";
-      currentList.forEach((song, i) => {
-        const div = document.createElement("div");
-        div.className = "song-item" + (i === currentIndex ? " active" : "");
-        div.innerHTML = `<span>🎵 ${song.title}</span><span>▶</span>`;
-        div.onclick = () => {
-          consecutiveErrors = 0;
-          playIndex(i);
-        };
-        listEl.appendChild(div);
-      });
-    }
-
-    function playIndex(i) {
-      if (!currentList.length) return;
-      currentIndex = (i + currentList.length) % currentList.length;
-      const song = currentList[currentIndex];
-      document.getElementById("nowPlayingTitle").textContent = "🎵 " + song.title;
-      renderPlaylist();
-      if (isReady && player && player.loadVideoById) {
-        player.loadVideoById(song.id);
-        player.playVideo();
-      } else {
-        pendingVideoId = song.id;
-      }
-    }
-
-    function togglePlay() {
-      if (!isReady) return;
-      const state = player.getPlayerState();
-      if (state === YT.PlayerState.PLAYING) player.pauseVideo();
-      else player.playVideo();
-    }
-    function nextSong() { playIndex(currentIndex + 1); }
-    function prevSong() { playIndex(currentIndex - 1); }
-    function setVolume(v) { if (isReady) player.setVolume(v); }
-
-    function updateProgress() {
-      if (!isReady || !player.getDuration) return;
-      const dur = player.getDuration() || 0;
-      const cur = player.getCurrentTime() || 0;
-      if (dur > 0) {
-        document.getElementById("seekBar").value = (cur / dur) * 100;
-        document.getElementById("currTime").textContent = formatTime(cur);
-        document.getElementById("durTime").textContent = formatTime(dur);
-      }
-    }
-    function seekTo(val) {
-      if (!isReady) return;
-      const dur = player.getDuration() || 0;
-      player.seekTo((val / 100) * dur, true);
-    }
-    function formatTime(s) {
-      const m = Math.floor(s / 60);
-      const sec = Math.floor(s % 60).toString().padStart(2, "0");
-      return `${m}:${sec}`;
-    }
-
-    // Search or Direct YouTube Link
-    async function handleSearchOrLink() {
-      const val = document.getElementById("searchInput").value.trim();
-      if (!val) return;
-      consecutiveErrors = 0;
-      const vidId = extractVideoId(val);
-      if (vidId) {
-        currentList = [{ title: "Custom YouTube Song", id: vidId }];
-        document.getElementById("playlistHeading").textContent = "🔗 Custom Link";
-        renderPlaylist();
-        playIndex(0);
-        return;
-      }
-      const results = await searchYouTubeAPI(val);
-      if (results.length) {
-        currentList = results;
-        document.getElementById("playlistHeading").textContent = `🔍 Results: ${val}`;
-        renderPlaylist();
-        playIndex(0);
-      } else {
-        showToast("Koi embeddable song nahi mila, kuch aur search karein.");
-      }
-    }
-
-    function extractVideoId(url) {
-      const reg = /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
-      const match = url.match(reg);
-      if (match) return match[1];
-      if (/^[a-zA-Z0-9_-]{11}$/.test(url)) return url;
-      return null;
-    }
-
-    // YouTube Data API v3
-    async function searchYouTubeAPI(query) {
-      try {
-        const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&videoSyndicated=true&maxResults=10&q=${encodeURIComponent(query)}&key=${apiKey}`;
-        const res = await fetch(url);
-        const data = await res.json();
-        if (!data.items) return [];
-        return data.items.map(item => ({
-          title: decodeTitle(item.snippet.title),
-          id: item.id.videoId
-        }));
-      } catch {
-        return [];
-      }
-    }
-
-    function showToast(msg) {
-      const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.style.display = "block";
-      setTimeout(() => { t.style.display = "none"; }, 4000);
-    }
-  </script>
-</body>
-</html>
+      background: linear-gradient(180deg, #2b2d30 0%, #1a1b1e 50%, #111214 100%);
+      border-top: 3px solid #6b7078;
+      box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.8), inset 0
