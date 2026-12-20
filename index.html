@@ -185,7 +185,6 @@
       gap: 16px;
     }
 
-    /* Player Header */
     .fp-header {
       display: flex;
       align-items: center;
@@ -228,7 +227,6 @@
     }
     #yt-player { width: 100%; height: 100%; }
 
-    /* Track Info Row */
     .track-row {
       display: flex;
       align-items: center;
@@ -268,7 +266,6 @@
       justify-content: center;
     }
 
-    /* Progress Bar */
     .progress-section { display: flex; flex-direction: column; gap: 6px; }
     .progress-section input[type="range"] {
       width: 100%;
@@ -283,7 +280,6 @@
       color: rgba(255, 255, 255, 0.75);
     }
 
-    /* Main Spotify Controls Row */
     .controls-row {
       display: flex;
       align-items: center;
@@ -323,7 +319,6 @@
     }
     .big-play-btn:active { transform: scale(0.93); }
 
-    /* Bottom Utility Row */
     .bottom-util {
       display: flex;
       align-items: center;
@@ -342,7 +337,6 @@
       gap: 6px;
     }
 
-    /* Up Next Playlist Card */
     .queue-card {
       background: rgba(0, 0, 0, 0.45);
       backdrop-filter: blur(8px);
@@ -387,7 +381,6 @@
       font-weight: 800;
     }
 
-    /* Toast */
     .toast {
       position: fixed;
       top: 16px;
@@ -443,7 +436,6 @@
   <div class="full-player" id="fullPlayer">
     <div class="player-inner">
 
-      <!-- Top Header -->
       <div class="fp-header">
         <button class="fp-icon-btn" onclick="closePlayer()" title="Back to Moods">⌄</button>
         <div class="fp-header-text">
@@ -453,12 +445,10 @@
         <button class="fp-icon-btn" onclick="refreshCurrentMood()" title="Naye Songs Load Karein">↻</button>
       </div>
 
-      <!-- Square YouTube Video Container -->
       <div class="video-square-wrap">
         <div id="yt-player"></div>
       </div>
 
-      <!-- Song Title & Actions -->
       <div class="track-row">
         <div class="track-meta">
           <div class="track-title" id="nowPlayingTitle">Select a mood...</div>
@@ -469,7 +459,6 @@
         </div>
       </div>
 
-      <!-- Seek Progress Bar -->
       <div class="progress-section">
         <input type="range" id="seekBar" min="0" max="100" value="0" oninput="seekTo(this.value)" />
         <div class="time-row">
@@ -478,7 +467,6 @@
         </div>
       </div>
 
-      <!-- Big Spotify-Style Controls -->
       <div class="controls-row">
         <button class="ctrl-icon active-green" id="shuffleBtn" onclick="shufflePlaylist()" title="Shuffle">🔀</button>
         <button class="ctrl-icon" onclick="prevSong()" title="Previous">⏮</button>
@@ -487,13 +475,11 @@
         <button class="ctrl-icon" onclick="closePlayer()" title="Moods">🎵</button>
       </div>
 
-      <!-- Bottom Utility Row -->
       <div class="bottom-util">
         <button class="util-btn" onclick="closePlayer()">🏠 Moods</button>
         <button class="util-btn" onclick="refreshCurrentMood()">🔄 Naye Songs</button>
       </div>
 
-      <!-- Up Next Playlist Card -->
       <div class="queue-card">
         <div class="queue-header">
           <h3 id="playlistHeading">Up Next</h3>
@@ -505,7 +491,6 @@
     </div>
   </div>
 
-  <!-- Toast -->
   <div class="toast" id="toast"></div>
 
   <!-- YouTube IFrame API -->
@@ -514,61 +499,61 @@
     const moods = [
       {
         name: "Sad Music", icon: "💔", bg: "linear-gradient(135deg, #4b6cb7, #182848)",
-        queries: ["Hindi sad songs lyrical full song", "Bollywood heartbreak full songs jukebox", "Arijit Singh sad full songs"],
-        voiceLine: "Kya hua dost, dil thoda bhari hai kya? Koi baat nahi, chalo sukoon bhare sad songs sunte hain.",
-        songs: [{ title: "Sad Lofi Hindi Mix", id: "5qap5aO4i9A" }, { title: "Emotional Piano & Rain", id: "lTRiuFIWV54" }]
+        queries: ["Hindi sad songs lyrical", "Bollywood heartbreak songs jukebox", "Arijit Singh sad songs"],
+        voiceLine: "Kya hua dost, dil thoda bhari hai kya? Chalo sukoon bhare sad songs sunte hain.",
+        songs: [{ title: "Emotional Piano & Rain", id: "lTRiuFIWV54" }, { title: "Lofi Chill Sad Beats", id: "jfKfPfyJRdk" }]
       },
       {
         name: "Lofi & Chill", icon: "🌙", bg: "linear-gradient(135deg, #8e2de2, #4a00e0)",
-        queries: ["Hindi lofi chill full songs slow reverb", "Bollywood lofi night drive full mix", "Indian lofi beats study relax"],
+        queries: ["Hindi lofi chill songs slow reverb", "Bollywood lofi night drive mix", "Indian lofi beats"],
         voiceLine: "Wah, chill karne ka perfect time hai! Headphone lagao aur relax karo.",
         songs: [{ title: "Lofi Hip Hop Radio", id: "jfKfPfyJRdk" }, { title: "Late Night Chill Lofi", id: "rUxyKA_-grg" }]
       },
       {
         name: "Dance & Party", icon: "💃", bg: "linear-gradient(135deg, #ff0844, #ffb199)",
-        queries: ["Bollywood party dance full songs remix", "Latest Punjabi party DJ full songs", "Hindi wedding dance hits non stop"],
+        queries: ["Bollywood party dance songs remix", "Latest Punjabi party DJ songs", "Hindi wedding dance hits"],
         voiceLine: "Oye hoye! Aaj toh party mood on hai! Volume full kar lo.",
         songs: [{ title: "Non-Stop Club Dance Mix", id: "21qNxnCS8WU" }, { title: "Electronic Party Beats", id: "36YnV9STBqc" }]
       },
       {
         name: "Workout & Gym", icon: "💪", bg: "linear-gradient(135deg, #f12711, #f5af19)",
-        queries: ["Punjabi gym workout full songs bass boosted", "Hindi workout motivation full songs mix", "Gym beast mode rap hip hop India"],
+        queries: ["Punjabi gym workout songs bass boosted", "Hindi workout motivation songs", "Gym beast mode rap India"],
         voiceLine: "Shabaash! Aaj toh full energy mein workout hoga! Beast mode on.",
-        songs: [{ title: "Beast Mode Workout Music", id: "pXRviuL6vMY" }, { title: "Gym Motivation Bass Mix", id: "K4DyBUG242c" }]
+        songs: [{ title: "Gym Motivation Bass Mix", id: "K4DyBUG242c" }, { title: "High Energy Running Beats", id: "3nQNiWdeH2Q" }]
       },
       {
         name: "Long Drive", icon: "🚗", bg: "linear-gradient(135deg, #00b09b, #96c93d)",
-        queries: ["Hindi long drive full songs jukebox", "Bollywood road trip car full songs", "Punjabi night car drive full hits"],
+        queries: ["Hindi long drive songs jukebox", "Bollywood road trip car songs", "Punjabi night car drive hits"],
         voiceLine: "Wah bhai, aaj toh maza aayega! Tu gaadi chala, playlist main chalata hoon!",
         songs: [{ title: "Night Drive Synthwave Mix", id: "4xDzrJKXOOY" }, { title: "Highway Chill Beats", id: "jfKfPfyJRdk" }]
       },
       {
         name: "Old Songs", icon: "📻", bg: "linear-gradient(135deg, #d38312, #a83279)",
-        queries: ["90s Hindi evergreen old full songs jukebox", "Kishore Kumar Mohammed Rafi full hit songs", "Kumar Sanu Alka Yagnik 90s full hits"],
+        queries: ["90s Hindi evergreen old songs", "Kishore Kumar Mohammed Rafi hit songs", "Kumar Sanu Alka Yagnik 90s hits"],
         voiceLine: "Old is gold! Purane sadabahar gaano ka maza hi alag hota hai.",
-        songs: [{ title: "Retro Classic Melodies", id: "DWcJFNfaw9c" }, { title: "Evergreen Golden Acoustic", id: "rUxyKA_-grg" }]
+        songs: [{ title: "Evergreen Golden Acoustic", id: "rUxyKA_-grg" }, { title: "Retro Classic Melodies", id: "lTRiuFIWV54" }]
       },
       {
         name: "Romantic Hits", icon: "❤️", bg: "linear-gradient(135deg, #ff416c, #ff4b2b)",
-        queries: ["Latest Hindi romantic full songs lyrical", "Bollywood love full songs jukebox", "Atif Aslam Arijit Singh romantic full hits"],
+        queries: ["Latest Hindi romantic songs lyrical", "Bollywood love songs jukebox", "Atif Aslam Arijit Singh romantic hits"],
         voiceLine: "Kya baat hai, aaj toh full romantic mood ban gaya hai!",
         songs: [{ title: "Romantic Acoustic Love Mix", id: "lTRiuFIWV54" }, { title: "Soft Evening Love Beats", id: "jfKfPfyJRdk" }]
       },
       {
         name: "Punjabi Beats", icon: "🔥", bg: "linear-gradient(135deg, #fc4a1a, #f7b733)",
-        queries: ["Latest Punjabi hit full songs lyrical", "Karan Aujla Diljit Dosanjh full songs", "New Punjabi car bass full songs"],
+        queries: ["Latest Punjabi hit songs lyrical", "Karan Aujla Diljit Dosanjh hit songs", "New Punjabi car bass songs"],
         voiceLine: "Chak de phatte! Punjabi beats ke bina kya maza, chalo bass badhate hain!",
         songs: [{ title: "Desi Bass Boosted Mix", id: "K4DyBUG242c" }, { title: "High Bass Car Audio Mix", id: "3nQNiWdeH2Q" }]
       },
       {
         name: "Bhakti / Devotional", icon: "🙏", bg: "linear-gradient(135deg, #f7971e, #ffd200)",
-        queries: ["Morning peaceful Hindi bhajan full songs", "Shiv bhajan Mahadev devotional full songs", "Krishna bhajan peaceful morning full"],
+        queries: ["Morning peaceful Hindi bhajan songs", "Shiv bhajan Mahadev devotional songs", "Krishna bhajan peaceful morning"],
         voiceLine: "Wah, aaj toh pure bhakti mood mein ho! Bhagwan ka naam lete hain aur bhajan sunte hain.",
-        songs: [{ title: "Peaceful Morning Flute Meditation", id: "rUxyKA_-grg" }, { title: "Calm Spiritual Instrumental", id: "DWcJFNfaw9c" }]
+        songs: [{ title: "Peaceful Morning Flute Meditation", id: "rUxyKA_-grg" }, { title: "Calm Spiritual Instrumental", id: "lTRiuFIWV54" }]
       },
       {
         name: "Rap & Hip-Hop", icon: "🎤", bg: "linear-gradient(135deg, #11998e, #38ef7d)",
-        queries: ["Desi hip hop Indian rap full songs", "Yo Yo Honey Singh Badshah Raftaar full hits", "Latest Indian underground rap full songs"],
+        queries: ["Desi hip hop Indian rap songs", "Yo Yo Honey Singh Badshah Raftaar hits", "Latest Indian rap songs"],
         voiceLine: "Full swag aur attitude! Chalo desi hip hop aur rap ka tadka lagate hain.",
         songs: [{ title: "Underground Hip-Hop Beats", id: "7NOSDKb0HlU" }, { title: "Trap & Rap Instrumental Mix", id: "K4DyBUG242c" }]
       }
@@ -605,31 +590,18 @@
       showToast("🔀 Playlist shuffled!");
     }
 
-    function speakMood(text, onFinished) {
+    // Non-blocking voice (taaki browser autoplay block na kare)
+    function speakMood(text) {
       showToast("🗣️ " + text);
-      if (!("speechSynthesis" in window)) {
-        if (onFinished) onFinished();
-        return;
-      }
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = "hi-IN";
-      utter.rate = 1.02;
-      utter.pitch = 1.05;
-
-      if (isReady && player && player.pauseVideo) player.pauseVideo();
-
-      let done = false;
-      const finish = () => {
-        if (!done) {
-          done = true;
-          if (onFinished) onFinished();
-        }
-      };
-      utter.onend = finish;
-      utter.onerror = finish;
-      window.speechSynthesis.speak(utter);
-      setTimeout(finish, 4000);
+      if (!("speechSynthesis" in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "hi-IN";
+        utter.rate = 1.05;
+        utter.pitch = 1.05;
+        window.speechSynthesis.speak(utter);
+      } catch {}
     }
 
     function decodeTitle(str) {
@@ -649,22 +621,26 @@
       moodGrid.appendChild(card);
     });
 
-    // YouTube Player Init
+    // YouTube Player Init (safe origin check)
     function onYouTubeIframeAPIReady() {
+      const pVars = {
+        autoplay: 0,
+        controls: 1,
+        fs: 0,
+        rel: 0,
+        modestbranding: 1,
+        playsinline: 1,
+        enablejsapi: 1
+      };
+      if (window.location.protocol.startsWith("http")) {
+        pVars.origin = window.location.origin;
+      }
+
       player = new YT.Player("yt-player", {
         height: "100%",
         width: "100%",
         videoId: moods[1].songs[0].id,
-        playerVars: {
-          autoplay: 0,
-          controls: 1,
-          fs: 0,
-          rel: 0,
-          modestbranding: 1,
-          playsinline: 1,
-          enablejsapi: 1,
-          origin: window.location.origin
-        },
+        playerVars: pVars,
         events: {
           onReady: () => {
             isReady = true;
@@ -718,23 +694,22 @@
       consecutiveErrors = 0;
       document.getElementById("fpMoodName").textContent = mood.name;
       document.getElementById("miniMood").textContent = mood.name;
+      document.getElementById("nowPlayingTitle").textContent = "Loading songs...";
       openPlayer();
 
-      const randomQuery = mood.queries[Math.floor(Math.random() * mood.queries.length)];
-      const fetchPromise = apiKey ? searchYouTubeAPI(randomQuery) : Promise.resolve([]);
-
-      const loadSongs = async () => {
-        const fetched = await fetchPromise;
-        currentList = fetched.length ? shuffleArray(fetched) : shuffleArray(mood.songs);
-        renderPlaylist();
-        playIndex(0);
-      };
-
-      if (withVoice) speakMood(mood.voiceLine, loadSongs);
-      else {
-        showToast("🔄 Naye songs load ho rahe hain...");
-        await loadSongs();
+      // Immediately unlock player on user click
+      if (isReady && player && player.playVideo) {
+        try { player.playVideo(); } catch {}
       }
+
+      if (withVoice) speakMood(mood.voiceLine);
+      else showToast("🔄 Naye songs load ho rahe hain...");
+
+      const randomQuery = mood.queries[Math.floor(Math.random() * mood.queries.length)];
+      const fetched = apiKey ? await searchYouTubeAPI(randomQuery) : [];
+      currentList = fetched.length ? shuffleArray(fetched) : shuffleArray(mood.songs);
+      renderPlaylist();
+      playIndex(0);
     }
 
     function refreshCurrentMood() {
@@ -767,7 +742,6 @@
       renderPlaylist();
       if (isReady && player && player.loadVideoById) {
         player.loadVideoById(song.id);
-        player.playVideo();
       } else {
         pendingVideoId = song.id;
       }
@@ -809,6 +783,7 @@
       consecutiveErrors = 0;
       document.getElementById("fpMoodName").textContent = `Search: ${val}`;
       document.getElementById("miniMood").textContent = `Search: ${val}`;
+      document.getElementById("nowPlayingTitle").textContent = "Searching...";
       openPlayer();
 
       const vidId = extractVideoId(val);
@@ -818,13 +793,13 @@
         playIndex(0);
         return;
       }
-      const results = await searchYouTubeAPI(val + " full song");
+      const results = await searchYouTubeAPI(val + " song");
       if (results.length) {
         currentList = results;
         renderPlaylist();
         playIndex(0);
       } else {
-        showToast("Koi playable full song nahi mila.");
+        showToast("Koi playable song nahi mila.");
       }
     }
 
@@ -836,12 +811,16 @@
       return null;
     }
 
-    // YouTube Data API v3 — Only Full Songs (videoDuration=medium & no shorts)
+    // YouTube Data API v3 — Music Category + Shorts Filter
     async function searchYouTubeAPI(query) {
       try {
-        const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&videoSyndicated=true&videoDuration=medium&maxResults=50&q=${encodeURIComponent(query)}&key=${apiKey}`;
+        const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoCategoryId=10&videoEmbeddable=true&videoSyndicated=true&maxResults=50&q=${encodeURIComponent(query)}&key=${apiKey}`;
         const res = await fetch(url);
         const data = await res.json();
+        if (data.error) {
+          showToast("⚠️ API Limit / Error: " + data.error.message);
+          return [];
+        }
         if (!data.items) return [];
         return data.items
           .map(item => ({
