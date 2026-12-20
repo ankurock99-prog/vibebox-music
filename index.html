@@ -45,7 +45,8 @@
       gap: 8px;
       flex: 1;
       min-width: 200px;
-      max-width: 460px;
+      max-width: 480px;
+      align-items: center;
     }
     .search-box input {
       flex: 1;
@@ -59,7 +60,7 @@
     }
     .search-box input::placeholder { color: #ddd; }
     .btn {
-      padding: 9px 15px;
+      padding: 9px 14px;
       border-radius: 25px;
       border: none;
       cursor: pointer;
@@ -71,6 +72,13 @@
       align-items: center;
       gap: 5px;
       font-size: 0.88rem;
+      white-space: nowrap;
+    }
+    .btn-ai {
+      background: linear-gradient(135deg, #00f5d4, #00bbf9);
+      color: #000;
+      font-weight: 800;
+      box-shadow: 0 0 12px rgba(0, 245, 212, 0.45);
     }
     .btn-apk {
       background: linear-gradient(135deg, #00c853, #00e676);
@@ -251,15 +259,15 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .track-actions { display: flex; align-items: center; gap: 12px; }
+    .track-actions { display: flex; align-items: center; gap: 10px; }
     .circle-outline-btn {
-      width: 32px;
-      height: 32px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       border: 1.8px solid rgba(255, 255, 255, 0.75);
-      background: none;
+      background: rgba(0, 245, 212, 0.15);
       color: #fff;
-      font-size: 1.1rem;
+      font-size: 1.15rem;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -381,6 +389,59 @@
       font-weight: 800;
     }
 
+    /* ================= AI VOICE LISTENING OVERLAY ================= */
+    .ai-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 8, 22, 0.88);
+      backdrop-filter: blur(12px);
+      z-index: 200;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+    }
+    .ai-mic-ring {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #00f5d4, #ff416c);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.8rem;
+      box-shadow: 0 0 0 0 rgba(0, 245, 212, 0.7);
+      animation: pulseMic 1.3s infinite;
+      margin-bottom: 22px;
+    }
+    @keyframes pulseMic {
+      0% { box-shadow: 0 0 0 0 rgba(0, 245, 212, 0.7); }
+      70% { box-shadow: 0 0 0 28px rgba(0, 245, 212, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(0, 245, 212, 0); }
+    }
+    .ai-overlay h2 {
+      font-size: 1.45rem;
+      color: #00f5d4;
+      margin-bottom: 8px;
+    }
+    .ai-overlay p {
+      font-size: 1rem;
+      color: #e0e0f5;
+      max-width: 340px;
+      margin-bottom: 22px;
+    }
+    .ai-cancel-btn {
+      padding: 10px 24px;
+      border-radius: 25px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     .toast {
       position: fixed;
       top: 16px;
@@ -394,7 +455,7 @@
       font-size: 0.88rem;
       font-weight: 600;
       display: none;
-      z-index: 150;
+      z-index: 250;
       max-width: 90%;
       text-align: center;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
@@ -409,13 +470,14 @@
     <div class="search-box">
       <input id="searchInput" type="text" placeholder="Search your fav song..." onkeydown="if(event.key==='Enter') handleSearchOrLink()" />
       <button class="btn" onclick="handleSearchOrLink()">Search</button>
+      <button class="btn btn-ai" onclick="startAIVoiceSearch()" title="Bol kar song ya category chunein">🎙️ AI</button>
     </div>
     <a class="btn btn-apk" id="apkDownloadBtn" href="viraj-music.apk" download>📲 APK</a>
   </div>
 
   <div class="hero">
     <h1>AA GYE AP! BTAO AAJ KYA SUNNA PASAND KROGE? 🎶</h1>
-    <p>Apna mood select karein aur VIRAJ MUSIC enjoy karein</p>
+    <p>Mood select karein ya 🎙️ AI dabakar bol kar koi bhi song play karein</p>
   </div>
 
   <div class="mood-grid" id="moodGrid"></div>
@@ -427,6 +489,7 @@
       <div class="mini-sub" id="miniMood">VIRAJ MUSIC</div>
     </div>
     <div class="mini-btns" onclick="event.stopPropagation()">
+      <button onclick="startAIVoiceSearch()" title="AI Voice">🎙️</button>
       <button onclick="togglePlay()" id="miniPlayBtn">▶</button>
       <button onclick="nextSong()">⏭</button>
     </div>
@@ -442,7 +505,7 @@
           <small>Playing from Playlist</small>
           <strong id="fpMoodName">VIRAJ MUSIC</strong>
         </div>
-        <button class="fp-icon-btn" onclick="refreshCurrentMood()" title="Naye Songs Load Karein">↻</button>
+        <button class="fp-icon-btn" onclick="startAIVoiceSearch()" title="AI Voice Command">🎙️</button>
       </div>
 
       <div class="video-square-wrap">
@@ -455,7 +518,7 @@
           <div class="track-artist" id="nowPlayingSub">VIRAJ MUSIC • Full Song</div>
         </div>
         <div class="track-actions">
-          <button class="circle-outline-btn" onclick="refreshCurrentMood()" title="Refresh Songs">⟳</button>
+          <button class="circle-outline-btn" onclick="startAIVoiceSearch()" title="AI Voice Search">🎙️</button>
         </div>
       </div>
 
@@ -477,6 +540,7 @@
 
       <div class="bottom-util">
         <button class="util-btn" onclick="closePlayer()">🏠 Moods</button>
+        <button class="util-btn" onclick="startAIVoiceSearch()">🎙️ AI Voice</button>
         <button class="util-btn" onclick="refreshCurrentMood()">🔄 Naye Songs</button>
       </div>
 
@@ -491,6 +555,14 @@
     </div>
   </div>
 
+  <!-- ================= AI VOICE OVERLAY ================= -->
+  <div class="ai-overlay" id="aiOverlay">
+    <div class="ai-mic-ring">🎙️</div>
+    <h2>Boliye, kya sunna hai?</h2>
+    <p id="aiTranscript">Jaise: "Long drive chalao", "Bhakti songs", ya kisi bhi gaane ka naam...</p>
+    <button class="ai-cancel-btn" onclick="stopAIVoiceSearch()">Cancel</button>
+  </div>
+
   <div class="toast" id="toast"></div>
 
   <!-- YouTube IFrame API -->
@@ -499,60 +571,70 @@
     const moods = [
       {
         name: "Sad Music", icon: "💔", bg: "linear-gradient(135deg, #4b6cb7, #182848)",
+        keywords: ["sad", "dukhi", "dard", "heartbreak", "emotional", "rona", "udaas"],
         queries: ["Hindi sad songs lyrical", "Bollywood heartbreak songs jukebox", "Arijit Singh sad songs"],
         voiceLine: "Kya hua dost, dil thoda bhari hai kya? Chalo sukoon bhare sad songs sunte hain.",
         songs: [{ title: "Emotional Piano & Rain", id: "lTRiuFIWV54" }, { title: "Lofi Chill Sad Beats", id: "jfKfPfyJRdk" }]
       },
       {
         name: "Lofi & Chill", icon: "🌙", bg: "linear-gradient(135deg, #8e2de2, #4a00e0)",
+        keywords: ["lofi", "lo-fi", "chill", "relax", "sukoon", "slow", "study"],
         queries: ["Hindi lofi chill songs slow reverb", "Bollywood lofi night drive mix", "Indian lofi beats"],
         voiceLine: "Wah, chill karne ka perfect time hai! Headphone lagao aur relax karo.",
         songs: [{ title: "Lofi Hip Hop Radio", id: "jfKfPfyJRdk" }, { title: "Late Night Chill Lofi", id: "rUxyKA_-grg" }]
       },
       {
         name: "Dance & Party", icon: "💃", bg: "linear-gradient(135deg, #ff0844, #ffb199)",
+        keywords: ["dance", "party", "dj", "naach", "club", "shaadi", "wedding"],
         queries: ["Bollywood party dance songs remix", "Latest Punjabi party DJ songs", "Hindi wedding dance hits"],
         voiceLine: "Oye hoye! Aaj toh party mood on hai! Volume full kar lo.",
         songs: [{ title: "Non-Stop Club Dance Mix", id: "21qNxnCS8WU" }, { title: "Electronic Party Beats", id: "36YnV9STBqc" }]
       },
       {
         name: "Workout & Gym", icon: "💪", bg: "linear-gradient(135deg, #f12711, #f5af19)",
+        keywords: ["workout", "gym", "exercise", "running", "fitness", "motivation"],
         queries: ["Punjabi gym workout songs bass boosted", "Hindi workout motivation songs", "Gym beast mode rap India"],
         voiceLine: "Shabaash! Aaj toh full energy mein workout hoga! Beast mode on.",
         songs: [{ title: "Gym Motivation Bass Mix", id: "K4DyBUG242c" }, { title: "High Energy Running Beats", id: "3nQNiWdeH2Q" }]
       },
       {
         name: "Long Drive", icon: "🚗", bg: "linear-gradient(135deg, #00b09b, #96c93d)",
+        keywords: ["long drive", "drive", "gadi", "gaadi", "car", "road trip", "highway", "safar"],
         queries: ["Hindi long drive songs jukebox", "Bollywood road trip car songs", "Punjabi night car drive hits"],
         voiceLine: "Wah bhai, aaj toh maza aayega! Tu gaadi chala, playlist main chalata hoon!",
         songs: [{ title: "Night Drive Synthwave Mix", id: "4xDzrJKXOOY" }, { title: "Highway Chill Beats", id: "jfKfPfyJRdk" }]
       },
       {
         name: "Old Songs", icon: "📻", bg: "linear-gradient(135deg, #d38312, #a83279)",
+        keywords: ["old", "purane", "purana", "90s", "80s", "retro", "classic", "evergreen"],
         queries: ["90s Hindi evergreen old songs", "Kishore Kumar Mohammed Rafi hit songs", "Kumar Sanu Alka Yagnik 90s hits"],
         voiceLine: "Old is gold! Purane sadabahar gaano ka maza hi alag hota hai.",
         songs: [{ title: "Evergreen Golden Acoustic", id: "rUxyKA_-grg" }, { title: "Retro Classic Melodies", id: "lTRiuFIWV54" }]
       },
       {
         name: "Romantic Hits", icon: "❤️", bg: "linear-gradient(135deg, #ff416c, #ff4b2b)",
+        keywords: ["romantic", "love", "pyar", "pyaar", "ishq", "mohabbat"],
         queries: ["Latest Hindi romantic songs lyrical", "Bollywood love songs jukebox", "Atif Aslam Arijit Singh romantic hits"],
         voiceLine: "Kya baat hai, aaj toh full romantic mood ban gaya hai!",
         songs: [{ title: "Romantic Acoustic Love Mix", id: "lTRiuFIWV54" }, { title: "Soft Evening Love Beats", id: "jfKfPfyJRdk" }]
       },
       {
         name: "Punjabi Beats", icon: "🔥", bg: "linear-gradient(135deg, #fc4a1a, #f7b733)",
+        keywords: ["punjabi", "bhangra", "punjab"],
         queries: ["Latest Punjabi hit songs lyrical", "Karan Aujla Diljit Dosanjh hit songs", "New Punjabi car bass songs"],
         voiceLine: "Chak de phatte! Punjabi beats ke bina kya maza, chalo bass badhate hain!",
         songs: [{ title: "Desi Bass Boosted Mix", id: "K4DyBUG242c" }, { title: "High Bass Car Audio Mix", id: "3nQNiWdeH2Q" }]
       },
       {
         name: "Bhakti / Devotional", icon: "🙏", bg: "linear-gradient(135deg, #f7971e, #ffd200)",
+        keywords: ["bhakti", "bhajan", "devotional", "bhagwan", "mandir", "aarti", "pooja", "puja"],
         queries: ["Morning peaceful Hindi bhajan songs", "Shiv bhajan Mahadev devotional songs", "Krishna bhajan peaceful morning"],
         voiceLine: "Wah, aaj toh pure bhakti mood mein ho! Bhagwan ka naam lete hain aur bhajan sunte hain.",
         songs: [{ title: "Peaceful Morning Flute Meditation", id: "rUxyKA_-grg" }, { title: "Calm Spiritual Instrumental", id: "lTRiuFIWV54" }]
       },
       {
         name: "Rap & Hip-Hop", icon: "🎤", bg: "linear-gradient(135deg, #11998e, #38ef7d)",
+        keywords: ["rap", "hip hop", "hiphop", "swag"],
         queries: ["Desi hip hop Indian rap songs", "Yo Yo Honey Singh Badshah Raftaar hits", "Latest Indian rap songs"],
         voiceLine: "Full swag aur attitude! Chalo desi hip hop aur rap ka tadka lagate hain.",
         songs: [{ title: "Underground Hip-Hop Beats", id: "7NOSDKb0HlU" }, { title: "Trap & Rap Instrumental Mix", id: "K4DyBUG242c" }]
@@ -561,8 +643,116 @@
 
     let player, currentList = [], currentIndex = 0, isReady = false;
     let pendingVideoId = null, consecutiveErrors = 0, currentMoodIndex = -1;
+    let recognition = null;
     let apiKey = "AIzaSyB1xRchER2ZO2eAY6dS8AQ2-FuAzhuP7IU";
 
+    /* ================= AI VOICE SEARCH LOGIC ================= */
+    function startAIVoiceSearch() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        showToast("⚠️ Aapke browser mein Voice Search support nahi hai. Chrome use karein.");
+        return;
+      }
+
+      // Pause music while listening
+      if (isReady && player && player.pauseVideo) {
+        try { player.pauseVideo(); } catch {}
+      }
+
+      const overlay = document.getElementById("aiOverlay");
+      const transcriptEl = document.getElementById("aiTranscript");
+      transcriptEl.textContent = "Sun raha hoon... Boliye!";
+      overlay.style.display = "flex";
+
+      recognition = new SpeechRecognition();
+      recognition.lang = "hi-IN"; // Hindi + English (Hinglish) dono samajhta hai
+      recognition.interimResults = true;
+      recognition.maxAlternatives = 1;
+
+      let finalTranscript = "";
+
+      recognition.onresult = (event) => {
+        let interim = "";
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          if (event.results[i].isFinal) {
+            finalTranscript += event.results[i][0].transcript;
+          } else {
+            interim += event.results[i][0].transcript;
+          }
+        }
+        transcriptEl.textContent = `"${finalTranscript || interim}"`;
+      };
+
+      recognition.onend = () => {
+        overlay.style.display = "none";
+        if (finalTranscript.trim()) {
+          processAICommand(finalTranscript.trim());
+        }
+      };
+
+      recognition.onerror = (e) => {
+        overlay.style.display = "none";
+        if (e.error === "not-allowed") {
+          showToast("🎙️ Mic permission allow karein!");
+        } else {
+          showToast("⚠️ Awaaz samajh nahi aayi, dobara try karein.");
+        }
+      };
+
+      recognition.start();
+    }
+
+    function stopAIVoiceSearch() {
+      if (recognition) {
+        try { recognition.abort(); } catch {}
+      }
+      document.getElementById("aiOverlay").style.display = "none";
+    }
+
+    function processAICommand(rawText) {
+      const text = rawText.toLowerCase();
+
+      // 1. Player Control Commands
+      if (text.includes("next") || text.includes("agla")) {
+        showToast("⏭️ Next song play ho raha hai");
+        nextSong();
+        return;
+      }
+      if (text.includes("previous") || text.includes("pichla") || text.includes("peeche")) {
+        showToast("⏮️ Previous song play ho raha hai");
+        prevSong();
+        return;
+      }
+      if (text.includes("pause") || text.includes("ruk") || text.includes("stop") || text.includes("band")) {
+        if (isReady && player) player.pauseVideo();
+        showToast("⏸️ Music paused");
+        return;
+      }
+      if (text.includes("shuffle") || text.includes("mix")) {
+        shufflePlaylist();
+        return;
+      }
+
+      // 2. Category / Mood Change Detection
+      for (let i = 0; i < moods.length; i++) {
+        const mood = moods[i];
+        if (mood.keywords.some(kw => text.includes(kw))) {
+          selectMood(i, true);
+          return;
+        }
+      }
+
+      // 3. Direct Song Search (remove filler command words)
+      const cleanedQuery = rawText
+        .replace(/\b(play|chalao|bajao|lagao|sunao|song|songs|gaana|gana|music|please|bhai|viraj)\b/gi, "")
+        .trim() || rawText;
+
+      document.getElementById("searchInput").value = cleanedQuery;
+      showToast(`🎙️ Playing: ${cleanedQuery}`);
+      handleSearchOrLink();
+    }
+
+    /* ================= PLAYER & UI LOGIC ================= */
     function openPlayer() {
       document.getElementById("fullPlayer").classList.add("open");
     }
@@ -590,7 +780,6 @@
       showToast("🔀 Playlist shuffled!");
     }
 
-    // Non-blocking voice (taaki browser autoplay block na kare)
     function speakMood(text) {
       showToast("🗣️ " + text);
       if (!("speechSynthesis" in window)) return;
@@ -610,7 +799,6 @@
       return txt.value;
     }
 
-    // Render Mood Cards
     const moodGrid = document.getElementById("moodGrid");
     moods.forEach((m, idx) => {
       const card = document.createElement("div");
@@ -621,7 +809,6 @@
       moodGrid.appendChild(card);
     });
 
-    // YouTube Player Init (safe origin check)
     function onYouTubeIframeAPIReady() {
       const pVars = {
         autoplay: 0,
@@ -657,7 +844,6 @@
       });
     }
 
-    // Auto-skip Shorts (< 90 seconds)
     function onPlayerStateChange(e) {
       const playBtn = document.getElementById("playPauseBtn");
       const miniBtn = document.getElementById("miniPlayBtn");
@@ -697,7 +883,6 @@
       document.getElementById("nowPlayingTitle").textContent = "Loading songs...";
       openPlayer();
 
-      // Immediately unlock player on user click
       if (isReady && player && player.playVideo) {
         try { player.playVideo(); } catch {}
       }
@@ -811,7 +996,6 @@
       return null;
     }
 
-    // YouTube Data API v3 — Music Category + Shorts Filter
     async function searchYouTubeAPI(query) {
       try {
         const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoCategoryId=10&videoEmbeddable=true&videoSyndicated=true&maxResults=50&q=${encodeURIComponent(query)}&key=${apiKey}`;
