@@ -84,6 +84,15 @@
       background: linear-gradient(135deg, #00c853, #00e676);
       color: #000;
     }
+    .apk-footer {
+      text-align: center;
+      padding: 12px 16px 32px;
+    }
+    .apk-footer .btn-apk {
+      padding: 12px 24px;
+      font-size: 0.96rem;
+      box-shadow: 0 6px 18px rgba(0, 200, 83, 0.35);
+    }
 
     .hero {
       text-align: center;
@@ -472,7 +481,6 @@
       <button class="btn" onclick="handleSearchOrLink()">Search</button>
       <button class="btn btn-ai" onclick="startAIVoiceSearch()" title="Bol kar song ya category chunein">🎙️ AI</button>
     </div>
-    <a class="btn btn-apk" id="apkDownloadBtn" href="viraj-music.apk" download>📲 APK</a>
   </div>
 
   <div class="hero">
@@ -481,6 +489,10 @@
   </div>
 
   <div class="mood-grid" id="moodGrid"></div>
+
+  <div class="apk-footer">
+    <a class="btn btn-apk" id="apkDownloadBtn" href="viraj-music.apk" download>📲 Download VIRAJ MUSIC APK</a>
+  </div>
 
   <!-- ================= MINI PLAYER ================= -->
   <div class="mini-bar" id="miniBar" onclick="openPlayer()">
@@ -654,7 +666,6 @@
         return;
       }
 
-      // Pause music while listening
       if (isReady && player && player.pauseVideo) {
         try { player.pauseVideo(); } catch {}
       }
@@ -665,7 +676,7 @@
       overlay.style.display = "flex";
 
       recognition = new SpeechRecognition();
-      recognition.lang = "hi-IN"; // Hindi + English (Hinglish) dono samajhta hai
+      recognition.lang = "hi-IN";
       recognition.interimResults = true;
       recognition.maxAlternatives = 1;
 
@@ -712,7 +723,6 @@
     function processAICommand(rawText) {
       const text = rawText.toLowerCase();
 
-      // 1. Player Control Commands
       if (text.includes("next") || text.includes("agla")) {
         showToast("⏭️ Next song play ho raha hai");
         nextSong();
@@ -733,7 +743,6 @@
         return;
       }
 
-      // 2. Category / Mood Change Detection
       for (let i = 0; i < moods.length; i++) {
         const mood = moods[i];
         if (mood.keywords.some(kw => text.includes(kw))) {
@@ -742,7 +751,6 @@
         }
       }
 
-      // 3. Direct Song Search (remove filler command words)
       const cleanedQuery = rawText
         .replace(/\b(play|chalao|bajao|lagao|sunao|song|songs|gaana|gana|music|please|bhai|viraj)\b/gi, "")
         .trim() || rawText;
